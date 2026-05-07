@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MECP Ottawa — Mission de l'Église de Pentecôte au Canada</title>
+  <meta name="description" content="MECP Ottawa — Mission de l'Église de Pentecôte au Canada. Une église chrétienne au cœur d'Ottawa. 225 Donald St, Ottawa, ON K1K 1M7." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito Sans', sans-serif; background: #fdfaf5; color: #1a1008; overflow-x: hidden; }
+
+    :root {
+      --crimson: #8b1a1a;
+      --crimson-dark: #5c0f0f;
+      --gold: #c9a227;
+      --gold-light: #e8c94a;
+      --cream: #fdfaf5;
+      --ink: #1a1008;
+      --muted: #6b5c4e;
+      --hero-bg: linear-gradient(160deg, rgba(92,15,15,0.88) 0%, rgba(61,8,8,0.82) 100%);
+      --strip-bg: #fdfaf5;
+      --strip-title: #1a1008;
+      --about-bg: #fdfaf5;
+      --about-label: #8b1a1a;
+      --about-title: #1a1008;
+      --services-bg: #fff8ee;
+      --services-label: #8b1a1a;
+      --services-title: #1a1008;
+      --day-color: #c9a227;
+      --tag-bg: rgba(139,26,26,0.1);
+      --tag-color: #8b1a1a;
+      --card-bg: white;
+      --card-border: rgba(0,0,0,0.07);
+      --scripture-overlay: rgba(61,8,8,0.82);
+      --media-bg: #fdfaf5;
+      --media-label: #8b1a1a;
+      --media-title: #1a1008;
+      --contact-bg: #fff8ee;
+      --contact-label: #8b1a1a;
+      --icon-bg: rgba(139,26,26,0.08);
+      --icon-color: #8b1a1a;
+      --footer-bg: #3d0808;
+      --footer-text: white;
+      --btn1-bg: #c9a227;
+      --btn1-color: #1a1008;
+      --btn2-border: rgba(255,255,255,0.45);
+      --btn2-color: white;
+      --hero-text: white;
+      --hero-eyebrow: rgba(201,162,39,0.95);
+      --hero-sub: rgba(255,255,255,0.82);
+      --hero-verse: rgba(255,255,255,0.5);
+      --scroll: rgba(255,255,255,0.7);
+    }
+
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.15; }
+    p { line-height: 1.75; color: var(--muted); }
+    a { text-decoration: none; color: inherit; }
+    section { scroll-margin-top: 72px; }
+
+    /* ── NAV ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem; transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(61,8,8,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 32px rgba(0,0,0,0.3);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-logo img { height: 48px; width: 48px; object-fit: contain; transition: transform 0.3s; }
+    .nav-logo:hover img { transform: rotate(-5deg) scale(1.08); }
+    .nav-brand { color: white; }
+    .nav-brand .abbr { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.06em; }
+    .nav-brand .city { font-size: 0.72rem; letter-spacing: 0.14em; opacity: 0.75; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { color: rgba(255,255,255,0.85); font-size: 0.82rem; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 700; position: relative; padding-bottom: 2px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--gold-light); transition: width 0.25s; }
+    .nav-links a:hover::after { width: 100%; }
+    .lang-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+      color: white; padding: 0.3rem 0.9rem; border-radius: 2rem; font-size: 0.78rem;
+      cursor: pointer; letter-spacing: 0.1em; font-weight: 700; transition: all 0.2s;
+      font-family: inherit;
+    }
+    .lang-btn:hover { background: var(--gold); border-color: var(--gold); color: #1a1008; }
+    .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+    .mobile-menu-btn span { display: block; width: 24px; height: 2px; background: white; margin: 5px 0; border-radius: 2px; transition: transform 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem; overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1438032005730-c779502df39b?w=1920&q=85');
+      background-size: cover; background-position: center;
+    }
+    .hero-overlay { position: absolute; inset: 0; z-index: 1; background: var(--hero-bg); }
+
+    .hero-rays { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+    .ray {
+      position: absolute; top: -20%; left: 50%; height: 140%;
+      transform-origin: top center; opacity: 0;
+      background: linear-gradient(to bottom, rgba(201,162,39,0.5), transparent);
+      animation: rayFan 8s ease-in-out infinite;
+    }
+    .ray:nth-child(1) { transform: rotate(-40deg); animation-delay: 0s;   width: 1px; }
+    .ray:nth-child(2) { transform: rotate(-28deg); animation-delay: 0.6s; width: 3px; }
+    .ray:nth-child(3) { transform: rotate(-16deg); animation-delay: 1.2s; width: 2px; }
+    .ray:nth-child(4) { transform: rotate(-5deg);  animation-delay: 1.8s; width: 4px; }
+    .ray:nth-child(5) { transform: rotate(6deg);   animation-delay: 2.4s; width: 2px; }
+    .ray:nth-child(6) { transform: rotate(18deg);  animation-delay: 3.0s; width: 3px; }
+    .ray:nth-child(7) { transform: rotate(30deg);  animation-delay: 3.6s; width: 1px; }
+    .ray:nth-child(8) { transform: rotate(42deg);  animation-delay: 4.2s; width: 2px; }
+    @keyframes rayFan {
+      0%, 100% { opacity: 0; }
+      30%, 70% { opacity: 1; }
+    }
+
+    #particle-canvas { position: absolute; inset: 0; z-index: 3; pointer-events: none; width: 100%; height: 100%; }
+    .hero-content { position: relative; z-index: 4; max-width: 860px; }
+
+    .hero-logo-wrap { perspective: 600px; display: inline-block; margin-bottom: 2rem; }
+    .hero-logo {
+      width: 148px; height: 148px; object-fit: contain;
+      filter: drop-shadow(0 8px 32px rgba(0,0,0,0.5)) drop-shadow(0 0 28px rgba(201,162,39,0.35));
+      animation: logoFloat 5s ease-in-out infinite;
+      transform-style: preserve-3d; display: block; will-change: transform;
+      transition: transform 0.15s ease-out;
+    }
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotateY(0); }
+      25%      { transform: translateY(-10px) rotateY(6deg); }
+      50%      { transform: translateY(-16px) rotateY(0); }
+      75%      { transform: translateY(-8px) rotateY(-6deg); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;
+      margin-bottom: 1rem; animation: fadeUp 1s 0.3s both; color: var(--hero-eyebrow);
+    }
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; margin-bottom: 0.75rem; line-height: 1;
+      animation: fadeUp 1s 0.5s both; text-shadow: 0 4px 24px rgba(0,0,0,0.4); color: var(--hero-text);
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.55rem);
+      font-style: italic; margin-bottom: 0.5rem; animation: fadeUp 1s 0.7s both; color: var(--hero-sub);
+    }
+    .hero-verse {
+      font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+      margin-bottom: 2.5rem; animation: fadeUp 1s 0.9s both; color: var(--hero-verse);
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s 1.1s both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2.25rem; border-radius: 3rem; font-weight: 700; font-size: 0.88rem;
+      letter-spacing: 0.07em; cursor: pointer; transition: all 0.25s; border: none;
+      text-transform: uppercase; box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      background: var(--btn1-bg); color: var(--btn1-color); font-family: inherit;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2.25rem; border-radius: 3rem; font-weight: 700; font-size: 0.88rem;
+      letter-spacing: 0.07em; cursor: pointer; transition: all 0.25s; text-transform: uppercase;
+      backdrop-filter: blur(6px); background: rgba(255,255,255,0.08);
+      border: 2px solid var(--btn2-border); color: var(--btn2-color);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 5;
+      animation: fadeUp 1s 1.5s both; color: var(--scroll);
+    }
+    .scroll-indicator span { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .scroll-down-arrow {
+      width: 28px; height: 28px;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: rotate(45deg); animation: arrowBounce 1.6s infinite; margin-top: 0.25rem;
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 1; }
+      50%      { transform: rotate(45deg) translate(4px, 4px); opacity: 0.5; }
+    }
+
+    /* ── STRIP ── */
+    #welcome-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 4px solid var(--gold); background: var(--strip-bg);
+    }
+    .strip-item {
+      padding: 2.75rem 2rem; text-align: center; border-right: 1px solid rgba(0,0,0,0.07);
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+      transition: background 0.3s;
+    }
+    .strip-item:hover { background: rgba(139,26,26,0.04); }
+    .strip-item:last-child { border-right: none; }
+    .strip-icon-3d {
+      width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 1.75rem; margin-bottom: 0.5rem;
+      animation: iconPulse 3s ease-in-out infinite;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1) rotateY(0); }
+      50%      { transform: scale(1.08) rotateY(10deg); }
+    }
+    .strip-item h3 { font-size: 1.2rem; color: var(--strip-title); }
+    .strip-item p { font-size: 0.88rem; }
+
+    /* ── SECTION COMMONS ── */
+    .section-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .section-divider { width: 52px; height: 3px; background: var(--gold); margin-bottom: 2rem; border-radius: 2px; }
+
+    /* ── ABOUT ── */
+    #about { padding: 8rem 0; background: var(--about-bg); }
+    #about .section-label { color: var(--about-label); }
+    #about .section-title { color: var(--about-title); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-image-box { position: relative; border-radius: 12px; overflow: visible; aspect-ratio: 4 / 3; }
+    .about-img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .about-image-box:hover .about-img { transform: scale(1.02); }
+    .about-frame-corner {
+      position: absolute; width: 48px; height: 48px;
+      border-color: var(--gold); border-style: solid; border-width: 0;
+    }
+    .about-frame-corner.tl { top: -12px; left: -12px; border-top-width: 3px; border-left-width: 3px; border-radius: 4px 0 0 0; }
+    .about-frame-corner.br { bottom: -12px; right: -12px; border-bottom-width: 3px; border-right-width: 3px; border-radius: 0 0 4px 0; }
+    .about-badge {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--crimson); color: white;
+      padding: 1.5rem; border-radius: 12px; text-align: center;
+      box-shadow: 0 12px 40px rgba(139,26,26,0.35);
+      animation: badgePop 0.6s 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes badgePop {
+      from { transform: scale(0) rotate(-10deg); }
+      to   { transform: scale(1) rotate(0); }
+    }
+    .about-badge .num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; line-height: 1; }
+    .about-badge .lbl { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+    .about-text p { margin-bottom: 1.25rem; }
+    .values-list { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
+    .value-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--about-title); }
+    .value-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    /* ── SERVICES ── */
+    #services { padding: 6rem 0; background: var(--services-bg); }
+    #services .section-label { color: var(--services-label); }
+    #services .section-title { color: var(--services-title); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; perspective: 1200px; }
+    .service-card {
+      padding: 2rem; border-radius: 12px; border: 1px solid var(--card-border);
+      background: var(--card-bg); transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d; cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { box-shadow: 0 20px 60px rgba(139,26,26,0.14); transform: translateY(-6px) rotateX(3deg); }
+    .service-card .day { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem; color: var(--day-color); }
+    .service-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--services-title); }
+    .service-card .time { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--services-label); }
+    .service-card p { font-size: 0.88rem; }
+    .service-tag {
+      display: inline-block; font-size: 0.68rem; padding: 0.25rem 0.65rem;
+      border-radius: 2rem; font-weight: 700; letter-spacing: 0.08em; margin-top: 1rem; text-transform: uppercase;
+      background: var(--tag-bg); color: var(--tag-color);
+    }
+
+    /* ── SCRIPTURE BANNER ── */
+    #scripture { padding: 5rem 2rem; text-align: center; position: relative; overflow: hidden; }
+    .scripture-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1504052434569-70ad5836ab65?w=1920&q=80');
+      background-size: cover; background-position: center; background-attachment: fixed;
+    }
+    .scripture-overlay { position: absolute; inset: 0; background: var(--scripture-overlay); }
+    .scripture-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+    .scripture-quote {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-style: italic; font-weight: 600; color: white; line-height: 1.35;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.5); margin-bottom: 1.5rem;
+    }
+    .scripture-ref { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: var(--gold-light); }
+
+    /* ── MEDIA ── */
+    #media { padding: 6rem 0; background: var(--media-bg); }
+    #media .section-label { color: var(--media-label); }
+    #media .section-title { color: var(--media-title); }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .media-photo-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+    .media-photo { width: 100%; height: 320px; object-fit: cover; display: block; }
+    .media-play-btn {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.3); transition: background 0.3s;
+    }
+    .media-play-btn:hover { background: rgba(0,0,0,0.5); }
+    .media-play-circle {
+      width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.95);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3); transition: transform 0.25s;
+    }
+    .media-play-btn:hover .media-play-circle { transform: scale(1.12); }
+    .yt-info h3 { font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--media-title); }
+    .yt-info p  { font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .yt-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #ff0000; color: white; padding: 0.75rem 1.75rem; border-radius: 3rem;
+      font-size: 0.88rem; font-weight: 700; letter-spacing: 0.05em;
+      transition: all 0.25s; box-shadow: 0 4px 16px rgba(255,0,0,0.3);
+    }
+    .yt-btn:hover { opacity: 0.88; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,0,0,0.35); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 6rem 0; background: var(--contact-bg); }
+    #contact .section-label { color: var(--contact-label); }
+    #contact .section-title { color: var(--services-title); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-block { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .contact-icon-wrap {
+      width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+      transition: transform 0.25s; background: var(--icon-bg); color: var(--icon-color);
+    }
+    .contact-block:hover .contact-icon-wrap { transform: scale(1.1) rotate(-5deg); }
+    .contact-block h4 {
+      font-family: 'Nunito Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; font-weight: 700; margin-bottom: 0.35rem; color: var(--contact-label);
+    }
+    .contact-block p, .contact-block a { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+    .contact-block a:hover { color: var(--crimson); }
+    .map-container { border-radius: 12px; overflow: hidden; height: 380px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+    .map-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 2.5rem; display: flex; flex-direction: column; align-items: center;
+      gap: 1.25rem; text-align: center; background: var(--footer-bg); color: var(--footer-text);
+    }
+    .footer-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-logo img { height: 40px; }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--footer-text); }
+    .footer-links { display: flex; gap: 2rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+    .footer-links a { transition: color 0.2s; color: var(--footer-text); opacity: 0.7; }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy { font-size: 0.75rem; opacity: 0.5; color: var(--footer-text); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #navbar { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: fixed; top: 72px; left: 0; right: 0;
+        background: rgba(61,8,8,0.98); padding: 1.5rem; gap: 1.25rem; z-index: 199; backdrop-filter: blur(12px);
+      }
+      .mobile-menu-btn { display: block; }
+      #welcome-strip { grid-template-columns: 1fr; }
+      .strip-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.07); }
+      .about-grid, .media-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-badge { bottom: 1rem; right: 1rem; }
+      .scripture-bg { background-attachment: scroll; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#hero">
+      <img src="assets/logo.png" alt="MECP" />
+      <div class="nav-brand">
+        <div class="abbr">MECP Ottawa</div>
+        <div class="city">Ottawa, ON</div>
+      </div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#hero" data-i18n="navHome">Accueil</a>
+      <a href="#about" data-i18n="navAbout">À propos</a>
+      <a href="#services" data-i18n="navServices">Cultes</a>
+      <a href="#media" data-i18n="navMedia">Médias</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+      <button class="lang-btn" id="lang-btn">EN</button>
+    </div>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-rays">
+      <div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div>
+      <div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div>
+    </div>
+    <canvas id="particle-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-logo-wrap" id="hero-logo-wrap">
+        <img class="hero-logo" id="hero-logo" src="assets/logo.png" alt="MECP Ottawa" />
+      </div>
+      <div class="hero-eyebrow" data-i18n="heroEyebrow">Bienvenue à</div>
+      <h1 class="hero-title" data-i18n="heroTitle">MECP Ottawa</h1>
+      <p class="hero-subtitle" data-i18n="heroSubtitle">Mission de l'Église de Pentecôte au Canada</p>
+      <p class="hero-verse">— <span data-i18n="heroVerse">Mathieu 28:19</span> —</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn-primary" data-i18n="heroCTA1">Nous rejoindre</a>
+        <a href="#media" class="btn-outline" data-i18n="heroCTA2">Regarder en ligne</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span data-i18n="scrollLabel">Défiler</span>
+      <div class="scroll-down-arrow"></div>
+    </div>
+  </section>
+
+  <!-- WELCOME STRIP -->
+  <div id="welcome-strip">
+    <div class="strip-item reveal" style="transition-delay: 0s;">
+      <div class="strip-icon-3d" style="background: rgba(139,26,26,0.1); color: #8b1a1a;">✝</div>
+      <h3 data-i18n="strip1Title">La Parole de Dieu</h3>
+      <p data-i18n="strip1Desc">Ancrés dans l'Évangile de Jésus-Christ</p>
+    </div>
+    <div class="strip-item reveal" style="transition-delay: 0.1s;">
+      <div class="strip-icon-3d" style="background: rgba(201,162,39,0.12); color: #8b6a00;">🕊</div>
+      <h3 data-i18n="strip2Title">Adoration & Prière</h3>
+      <p data-i18n="strip2Desc">Rencontrer le Saint-Esprit ensemble</p>
+    </div>
+    <div class="strip-item reveal" style="transition-delay: 0.2s;">
+      <div class="strip-icon-3d" style="background: rgba(139,26,26,0.1); color: #8b1a1a;">🌍</div>
+      <h3 data-i18n="strip3Title">Mission & Communauté</h3>
+      <p data-i18n="strip3Desc">Témoigner à Ottawa et au-delà</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image-box reveal">
+          <img class="about-img"
+               src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=800&q=80"
+               alt="Congrégation en adoration" />
+          <div class="about-frame-corner tl"></div>
+          <div class="about-frame-corner br"></div>
+          <div class="about-badge">
+            <div class="num">2019</div>
+            <div class="lbl" data-i18n="aboutYears">Fondée en 2019</div>
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-2">
+          <div class="section-label" data-i18n="aboutLabel">Notre Histoire</div>
+          <h2 class="section-title" data-i18n="aboutTitle">Une église au cœur d'Ottawa</h2>
+          <div class="section-divider"></div>
+          <p data-i18n="aboutP1">La Mission de l'Église de Pentecôte au Canada (MECP) à Ottawa est une communauté chrétienne vivante, fondée sur la Parole de Dieu et animée par le Saint-Esprit. Nous croyons en la puissance transformatrice de l'Évangile.</p>
+          <p data-i18n="aboutP2">Notre église accueille des familles, des jeunes et des personnes de tous horizons. Ensemble, nous grandissons dans la foi et témoignons de l'amour de Christ à Ottawa.</p>
+          <div class="values-list" id="values-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label" data-i18n="servicesLabel">Rejoignez-nous</div>
+        <h2 class="section-title" data-i18n="servicesTitle">Nos cultes & réunions</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="services-grid" id="services-grid">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTURE BANNER -->
+  <section id="scripture">
+    <div class="scripture-bg"></div>
+    <div class="scripture-overlay"></div>
+    <div class="scripture-content reveal">
+      <p class="scripture-quote" data-i18n="scripture">« Allez, faites de toutes les nations des disciples… »</p>
+      <div class="scripture-ref" data-i18n="scriptureRef">Matthieu 28:19</div>
+    </div>
+  </section>
+
+  <!-- MEDIA -->
+  <section id="media">
+    <div class="section-inner">
+      <div class="media-grid">
+        <div class="media-photo-wrap reveal">
+          <img class="media-photo"
+               src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&q=80"
+               alt="Culte en direct" />
+          <a class="media-play-btn" href="https://youtube.com/@eglisepentecote7824" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <div class="media-play-circle">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#8b1a1a"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </a>
+        </div>
+        <div class="yt-info reveal reveal-delay-2">
+          <div class="section-label" data-i18n="mediaLabel">Nos Médias</div>
+          <h2 class="section-title" data-i18n="mediaTitle">Prédications en ligne</h2>
+          <div class="section-divider"></div>
+          <p data-i18n="mediaDesc">Suivez nos cultes et retrouvez nos messages sur YouTube. La Parole de Dieu, où que vous soyez.</p>
+          <br />
+          <h3 data-i18n="ytTitle">MECP Ottawa sur YouTube</h3>
+          <p data-i18n="ytDesc">Abonnez-vous pour ne manquer aucune prédication, louange ou enseignement biblique.</p>
+          <a class="yt-btn" href="https://youtube.com/@eglisepentecote7824" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span data-i18n="ytCTA">Voir la chaîne</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label" data-i18n="contactLabel">Nous trouver</div>
+        <h2 class="section-title" data-i18n="contactTitle">Venez nous rejoindre</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal" id="contact-info">
+          <!-- populated by JS -->
+        </div>
+        <div class="map-container reveal reveal-delay-2">
+          <iframe
+            title="MECP Ottawa Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2800.5!2d-75.6601!3d45.4348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce04fa83a927c7%3A0x6a7ba1c5f7a63fe4!2s225+Donald+St%2C+Ottawa%2C+ON+K1K+1M7!5e0!3m2!1sfr!2sca!4v1714000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="assets/logo.png" alt="MECP" />
+      <div class="footer-name">MECP Ottawa</div>
+    </div>
+    <div class="footer-links">
+      <a href="#hero" data-i18n="footHome">Accueil</a>
+      <a href="#about" data-i18n="footAbout">À propos</a>
+      <a href="#contact" data-i18n="footContact">Contact</a>
+    </div>
+    <p class="footer-copy" id="footer-copy"></p>
+  </footer>
+
+  <script>
+    /* ── BILINGUAL CONTENT ─────────────────── */
+    const CONTENT = {
+      fr: {
+        navHome: "Accueil", navAbout: "À propos", navServices: "Cultes",
+        navMedia: "Médias", navContact: "Contact",
+        heroEyebrow: "Bienvenue à",
+        heroTitle: "MECP Ottawa",
+        heroSubtitle: "Mission de l'Église de Pentecôte au Canada",
+        heroVerse: "Mathieu 28:19",
+        heroCTA1: "Nous rejoindre",
+        heroCTA2: "Regarder en ligne",
+        scrollLabel: "Défiler",
+        strip1Title: "La Parole de Dieu",
+        strip1Desc: "Ancrés dans l'Évangile de Jésus-Christ",
+        strip2Title: "Adoration & Prière",
+        strip2Desc: "Rencontrer le Saint-Esprit ensemble",
+        strip3Title: "Mission & Communauté",
+        strip3Desc: "Témoigner à Ottawa et au-delà",
+        scripture: "« Allez, faites de toutes les nations des disciples… »",
+        scriptureRef: "Matthieu 28:19",
+        aboutLabel: "Notre Histoire",
+        aboutTitle: "Une église au cœur d'Ottawa",
+        aboutP1: "La Mission de l'Église de Pentecôte au Canada (MECP) à Ottawa est une communauté chrétienne vivante, fondée sur la Parole de Dieu et animée par le Saint-Esprit. Nous croyons en la puissance transformatrice de l'Évangile.",
+        aboutP2: "Notre église accueille des familles, des jeunes et des personnes de tous horizons. Ensemble, nous grandissons dans la foi et témoignons de l'amour de Christ à Ottawa.",
+        aboutYears: "Fondée en 2019",
+        values: ["La Prière", "La Louange", "La Fraternité", "L'Évangélisation", "L'Enseignement", "Le Service"],
+        servicesLabel: "Rejoignez-nous",
+        servicesTitle: "Nos cultes & réunions",
+        servicesList: [
+          { day: "Dimanche", title: "Culte Principal", time: "10h00 – 12h30", desc: "Louange, adoration et prédication de la Parole de Dieu.", tag: "Hebdomadaire" },
+          { day: "Mercredi", title: "Réunion de Prière", time: "19h00 – 21h00", desc: "Intercession, partage et étude biblique ensemble.", tag: "Hebdomadaire" },
+          { day: "Vendredi", title: "Culte de Jeunesse", time: "19h00 – 21h00", desc: "Pour les jeunes et jeunes adultes de la communauté.", tag: "Hebdomadaire" }
+        ],
+        mediaLabel: "Nos Médias",
+        mediaTitle: "Prédications en ligne",
+        mediaDesc: "Suivez nos cultes et retrouvez nos messages sur YouTube. La Parole de Dieu, où que vous soyez.",
+        ytTitle: "MECP Ottawa sur YouTube",
+        ytDesc: "Abonnez-vous pour ne manquer aucune prédication, louange ou enseignement biblique.",
+        ytCTA: "Voir la chaîne",
+        contactLabel: "Nous trouver",
+        contactTitle: "Venez nous rejoindre",
+        contactBlocks: [
+          { icon: "📍", title: "Adresse", lines: ["225 Donald St", "Ottawa, ON K1K 1M7", "Canada"] },
+          { icon: "✉", title: "Email", lines: ["contact@mecpottawa.ca"] },
+          { icon: "🕐", title: "Horaires", lines: ["Dimanche 10h00 – 12h30", "Mercredi 19h00 – 21h00", "Vendredi 19h00 – 21h00"] }
+        ],
+        footHome: "Accueil", footAbout: "À propos", footContact: "Contact",
+        copyright: `© ${new Date().getFullYear()} MECP Ottawa. Tous droits réservés.`,
+        langSwitch: "EN"
+      },
+      en: {
+        navHome: "Home", navAbout: "About", navServices: "Services",
+        navMedia: "Media", navContact: "Contact",
+        heroEyebrow: "Welcome to",
+        heroTitle: "MECP Ottawa",
+        heroSubtitle: "Mission of the Pentecostal Church of Canada",
+        heroVerse: "Matthew 28:19",
+        heroCTA1: "Join Us",
+        heroCTA2: "Watch Online",
+        scrollLabel: "Scroll",
+        strip1Title: "The Word of God",
+        strip1Desc: "Rooted in the Gospel of Jesus Christ",
+        strip2Title: "Worship & Prayer",
+        strip2Desc: "Encountering the Holy Spirit together",
+        strip3Title: "Mission & Community",
+        strip3Desc: "Witnessing in Ottawa and beyond",
+        scripture: "« Go and make disciples of all nations… »",
+        scriptureRef: "Matthew 28:19",
+        aboutLabel: "Our Story",
+        aboutTitle: "A church at the heart of Ottawa",
+        aboutP1: "The Mission of the Pentecostal Church of Canada (MECP) in Ottawa is a vibrant Christian community, rooted in God's Word and moved by the Holy Spirit. We believe in the transforming power of the Gospel for every life.",
+        aboutP2: "Our church welcomes families, youth, and people from all walks of life. Together, we grow in faith and witness to Christ's love throughout Ottawa.",
+        aboutYears: "Founded in 2019",
+        values: ["Prayer", "Praise", "Fellowship", "Evangelism", "Teaching", "Service"],
+        servicesLabel: "Join Us",
+        servicesTitle: "Services & Gatherings",
+        servicesList: [
+          { day: "Sunday", title: "Main Service", time: "10:00 AM – 12:30 PM", desc: "Praise, worship, and the preaching of God's Word.", tag: "Weekly" },
+          { day: "Wednesday", title: "Prayer Meeting", time: "7:00 PM – 9:00 PM", desc: "Intercession, sharing, and Bible study.", tag: "Weekly" },
+          { day: "Friday", title: "Youth Service", time: "7:00 PM – 9:00 PM", desc: "For youth and young adults of the community.", tag: "Weekly" }
+        ],
+        mediaLabel: "Our Media",
+        mediaTitle: "Watch Our Sermons",
+        mediaDesc: "Follow our services and find recent messages on YouTube. God's Word for you, wherever you are.",
+        ytTitle: "MECP Ottawa on YouTube",
+        ytDesc: "Subscribe so you never miss a sermon, praise session, or Bible teaching.",
+        ytCTA: "Visit Channel",
+        contactLabel: "Find Us",
+        contactTitle: "Come & Join Us",
+        contactBlocks: [
+          { icon: "📍", title: "Address", lines: ["225 Donald St", "Ottawa, ON K1K 1M7", "Canada"] },
+          { icon: "✉", title: "Email", lines: ["contact@mecpottawa.ca"] },
+          { icon: "🕐", title: "Hours", lines: ["Sunday 10:00 AM – 12:30 PM", "Wednesday 7:00 PM – 9:00 PM", "Friday 7:00 PM – 9:00 PM"] }
+        ],
+        footHome: "Home", footAbout: "About", footContact: "Contact",
+        copyright: `© ${new Date().getFullYear()} MECP Ottawa. All rights reserved.`,
+        langSwitch: "FR"
+      }
+    };
+
+    /* ── STATE & I18N ─────────────────────── */
+    let currentLang = "fr";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = CONTENT[lang];
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      document.getElementById("lang-btn").textContent = t.langSwitch;
+
+      // Values list
+      const valuesList = document.getElementById("values-list");
+      valuesList.innerHTML = t.values.map(v =>
+        `<div class="value-item"><span class="value-dot"></span><span>${v}</span></div>`
+      ).join("");
+
+      // Services grid
+      const servicesGrid = document.getElementById("services-grid");
+      servicesGrid.innerHTML = t.servicesList.map((s, i) => `
+        <div class="service-card reveal" style="transition-delay: ${i * 0.12}s;">
+          <div class="day">${s.day}</div>
+          <h3>${s.title}</h3>
+          <div class="time">${s.time}</div>
+          <p>${s.desc}</p>
+          <span class="service-tag">${s.tag}</span>
+        </div>
+      `).join("");
+
+      // Contact info blocks
+      const contactInfo = document.getElementById("contact-info");
+      contactInfo.innerHTML = t.contactBlocks.map(b => `
+        <div class="contact-block">
+          <div class="contact-icon-wrap"><span>${b.icon}</span></div>
+          <div>
+            <h4>${b.title}</h4>
+            ${b.lines.map(line => `<p>${line}</p>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Footer copyright
+      document.getElementById("footer-copy").textContent = t.copyright;
+
+      // Re-attach reveal observer to newly inserted nodes
+      observeReveals();
+    }
+
+    /* ── NAV SCROLL STATE ─────────────────── */
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    /* ── LANGUAGE TOGGLE ──────────────────── */
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      applyLang(currentLang === "fr" ? "en" : "fr");
+    });
+
+    /* ── MOBILE MENU ──────────────────────── */
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const navLinks = document.getElementById("nav-links");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.addEventListener("click", e => {
+      if (e.target.tagName === "A") navLinks.classList.remove("open");
+    });
+
+    /* ── SCROLL REVEAL ────────────────────── */
+    let revealObserver;
+    function observeReveals() {
+      if (!revealObserver) {
+        revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              revealObserver.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+      document.querySelectorAll(".reveal:not(.visible)").forEach(el => revealObserver.observe(el));
+    }
+
+    /* ── 3D TILT LOGO ─────────────────────── */
+    (function tiltLogo() {
+      const wrap = document.getElementById("hero-logo-wrap");
+      const img = document.getElementById("hero-logo");
+      if (!wrap || !img) return;
+
+      const mouse = { x: 0, y: 0 };
+      const current = { rx: 0, ry: 0 };
+
+      document.addEventListener("mousemove", e => {
+        const r = wrap.getBoundingClientRect();
+        mouse.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        mouse.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      });
+      document.addEventListener("mouseleave", () => { mouse.x = 0; mouse.y = 0; });
+
+      function animate() {
+        current.rx += (mouse.y * -18 - current.rx) * 0.08;
+        current.ry += (mouse.x * 18 - current.ry) * 0.08;
+        img.style.transform = `perspective(600px) rotateX(${current.rx}deg) rotateY(${current.ry}deg)`;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    /* ── PARTICLE CANVAS ──────────────────── */
+    (function particles() {
+      const canvas = document.getElementById("particle-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let W = canvas.width = canvas.offsetWidth;
+      let H = canvas.height = canvas.offsetHeight;
+
+      const particles = Array.from({ length: 60 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.5 + 0.5,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -Math.random() * 0.6 - 0.2,
+        alpha: Math.random() * 0.6 + 0.2,
+        color: Math.random() > 0.5 ? "#c9a227" : "#ffffff"
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha * (1 - p.y / H * 0.5);
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          p.alpha -= 0.002;
+          if (p.y < -10 || p.alpha < 0.02) {
+            p.x = Math.random() * W;
+            p.y = H + 10;
+            p.alpha = Math.random() * 0.6 + 0.2;
+          }
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      draw();
+
+      window.addEventListener("resize", () => {
+        W = canvas.width = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      });
+    })();
+
+    /* ── INIT ─────────────────────────────── */
+    applyLang("fr");
+    observeReveals();
+  </script>
+</body>
+</html>
